@@ -1,0 +1,40 @@
+{
+  "findings": [
+    {
+      "sheet": "Sheet",
+      "cell": "B2",
+      "kind": "hardcoded",
+      "suggested": "=A2*2",
+      "neighbors": [
+        "B1",
+        "B3"
+      ]
+    },
+    {
+      "sheet": "Sheet",
+      "cell": "B4",
+      "kind": "missing",
+      "suggested": "=A4*2",
+      "neighbors": [
+        "B3",
+        "B5"
+      ]
+    },
+    {
+      "sheet": "Sheet",
+      "cell": "B6",
+      "kind": "inconsistent",
+      "suggested": "=A6*2",
+      "neighbors": [
+        "B5",
+        "B7"
+      ]
+    },
+    {
+      "sheet": "Sheet",
+      "cell": "B8",
+      "kind": "error_reference"
+    }
+  ],
+  "count": 4
+}

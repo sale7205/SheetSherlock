@@ -1,0 +1,13 @@
+{
+  "name": "sheet-sherlock",
+  "version": "0.1.0",
+  "description": "SheetSherlock local analysis toolkit",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "SheetSherlock",
+    "shortDescription": "Run SheetSherlock analysis locally",
+    "category": "Developer Tools"
+  }
+}
