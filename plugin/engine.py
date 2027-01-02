@@ -74,12 +74,21 @@ def main(args):
         review = Workbook()
         page = review.active
         page.title = "Review"
-        page.append(["Worksheet", "Cell", "Finding", "Suggested formula (text)"])
+        page.append(
+            [
+                "Worksheet",
+                "Cell",
+                "Finding",
+                "Suggested formula (text)",
+                "Supporting neighbors",
+            ]
+        )
         for f in findings:
-            page.append([f["sheet"], f["cell"], f["kind"], f.get("suggested")])
+            neighbors = ", ".join(f["neighbors"]) if f.get("neighbors") else ""
+            page.append([f["sheet"], f["cell"], f["kind"], f.get("suggested"), neighbors])
             for cell in page[page.max_row]:
                 cell.data_type = "s"
-        for col, width in zip("ABCD", [28, 12, 24, 60]):
+        for col, width in zip("ABCDE", [28, 12, 24, 60, 24]):
             page.column_dimensions[col].width = width
         page.freeze_panes = "A2"
         with Path(args[2]).open("xb") as out:
