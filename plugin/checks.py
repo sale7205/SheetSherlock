@@ -26,6 +26,21 @@ def benchmark():
         return r
 
 
+def test_ignores_quoted_ref_in_formulas():
+    rows = [
+        ['="#REF!"', '="say """"#REF!"""" here"', '="label ""#REF!""" & #REF!'],
+        ["#REF!", "=SUM(A1, #REF!)", "#DIV/0!"],
+    ]
+    findings = inspect_grid(rows)["findings"]
+    coords = [(f["cell"], f["kind"]) for f in findings]
+    assert coords == [
+        ("C1", "error_reference"),
+        ("A2", "error_reference"),
+        ("B2", "error_reference"),
+        ("C2", "error_reference"),
+    ]
+
+
 def test_clean():
     assert not inspect_grid([["=B1"], ["=B2"], ["=B3"]])["findings"]
 
