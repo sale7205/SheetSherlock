@@ -24,11 +24,35 @@ def inspect_grid(rows: list[list], sheet: str = "Sheet1") -> dict[str, object]:
             c = get_column_letter(j + 1)
             cell = f"{c}{i + 1}"
             issue = dict(sheet=sheet, cell=cell)
-            if isinstance(value, str) and (
-                "#REF!" in value or value in ("#DIV/0!", "#VALUE!", "#N/A", "#NAME?")
-            ):
-                issues.append(dict(**issue, kind="error_reference"))
-                continue
+            if isinstance(value, str):
+                if value.startswith("="):
+                    stripped = []
+                    in_str = False
+                    k = 0
+                    while k < len(value):
+                        ch = value[k]
+                        if ch == '"':
+                            if in_str and k + 1 < len(value) and value[k + 1] == '"':
+                                k += 2
+                                continue
+                            in_str = not in_str
+                            k += 1
+                            continue
+                        if not in_str:
+                            stripped.append(ch)
+                        k += 1
+                    unquoted = "".join(stripped)
+                    is_error_ref = "#REF!" in unquoted or unquoted[1:].strip() in (
+                        "#DIV/0!",
+                        "#VALUE!",
+                        "#N/A",
+                        "#NAME?",
+                    )
+                else:
+                    is_error_ref = value in ("#REF!", "#DIV/0!", "#VALUE!", "#N/A", "#NAME?")
+                if is_error_ref:
+                    issues.append(dict(**issue, kind="error_reference"))
+                    continue
             if not 0 < i < len(rows) - 1 or j >= min(
                 len(rows[i - 1]), len(rows[i + 1])
             ):
