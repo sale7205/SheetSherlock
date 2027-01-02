@@ -36,5 +36,8 @@
       "kind": "error_reference"
     }
   ],
-  "count": 4
+  "count": 4,
+  "counts_by_sheet": {
+    "Sheet": 4
+  }
 }

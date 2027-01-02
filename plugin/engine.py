@@ -59,15 +59,16 @@ def main(args):
         raise ValueError("BOOK.xlsx [--review NEW.xlsx]")
     book = load_workbook(args[0], data_only=False, read_only=True, keep_links=False)
     findings = []
+    counts_by_sheet = {}
     try:
         for sheet in book:
             if (sheet.max_row or 0) * (sheet.max_column or 0) > 500000:
                 raise ValueError("Sheet too large")
-            findings.extend(
-                inspect_grid([list(row) for row in sheet.values], sheet.title)[
-                    "findings"
-                ]
-            )
+            sheet_findings = inspect_grid(
+                [list(row) for row in sheet.values], sheet.title
+            )["findings"]
+            counts_by_sheet[sheet.title] = len(sheet_findings)
+            findings.extend(sheet_findings)
     finally:
         book.close()
     if len(args) == 3:
@@ -84,7 +85,7 @@ def main(args):
         page.freeze_panes = "A2"
         with Path(args[2]).open("xb") as out:
             review.save(out)
-    return dict(findings=findings, count=len(findings))
+    return dict(findings=findings, count=len(findings), counts_by_sheet=counts_by_sheet)
 
 
 TOOLS = [inspect_grid]
